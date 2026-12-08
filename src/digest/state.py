@@ -16,11 +16,12 @@ class State:
         self.path = path
         self._now = now
         self.data = json.loads(path.read_text()) if path.exists() else {}
-        self.data.setdefault("since", (now() - FIRST_RUN_LOOKBACK).isoformat())
         self.data.setdefault("videos", {})
         self.data.setdefault("usage", {})
 
     def discovery_start(self) -> datetime:
+        """The first channel listing sets the starting point. Single-video runs do not."""
+        self.data.setdefault("since", (self._now() - FIRST_RUN_LOOKBACK).isoformat())
         return max(datetime.fromisoformat(self.data["since"]), self._now() - MAX_LOOKBACK)
 
     def is_settled(self, video_id: str) -> bool:

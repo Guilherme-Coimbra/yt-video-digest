@@ -57,7 +57,7 @@ From a phone:
 
 - Automatic runs take videos of 3 to 60 minutes. They skip live and scheduled streams.
 - At most 10 videos and 8 hours of video per day (the free-tier limit for YouTube input).
-- The first run looks back 48 hours. Later runs look back at most 14 days.
+- The first channel listing looks back 48 hours. Later runs look back at most 14 days.
 - A video that fails 3 times is not tried again automatically. Overload and quota errors do not count.
 - A video that already has a Notion page is not processed again. To regenerate it, delete the page
   and run with `--video-url`.

@@ -110,3 +110,9 @@ def test_selection_filters_automatic_videos_only(tmp_path):
 def test_first_run_looks_back_48_hours(tmp_path):
     state = State(tmp_path / "state.json", now=lambda: NOW)
     assert (NOW - state.discovery_start()).total_seconds() == 48 * 3600
+
+
+def test_a_single_video_run_does_not_set_the_starting_point(tmp_path):
+    pipeline, state = build(tmp_path, Extractor(), Publisher())
+    pipeline.run(work("a"))
+    assert "since" not in State(state.path, now=lambda: NOW).data
