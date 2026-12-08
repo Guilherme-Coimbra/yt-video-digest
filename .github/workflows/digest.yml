@@ -1,0 +1,80 @@
+name: digest
+
+on:
+  # Remove the comments to turn on the daily run.
+  # schedule:
+  #   - cron: "0 6 * * *"
+  #     timezone: "Europe/Lisbon"
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "Process only this YouTube video (empty: new and queued videos)"
+        type: string
+      limit:
+        description: "Maximum videos in this run"
+        type: string
+      dry_run:
+        description: "Print the notes in the log and write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # to save state on the "state" branch
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Get the state branch
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin state > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git fetch --depth=1 origin state
+            git worktree add -B state state-branch FETCH_HEAD
+          elif [ "$status" -eq 2 ]; then
+            git worktree add --orphan -b state state-branch
+          else
+            exit "$status"
+          fi
+
+      - name: Run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
+          DAILY_LIMIT: ${{ vars.DAILY_LIMIT }}
+          STATE_PATH: state-branch/state.json
+          # Inputs go through variables so that their text is never run as shell code.
+          VIDEO_URL: ${{ inputs.video_url }}
+          LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$VIDEO_URL" ]; then args+=(--video-url "$VIDEO_URL"); fi
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          uv run --locked --no-dev digest run "${args[@]}"
+
+      - name: Save state
+        if: ${{ always() && !inputs.dry_run }}
+        working-directory: state-branch
+        run: |
+          [ -f state.json ] || exit 0
+          git add state.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "chore: update state"
+          git push origin state
