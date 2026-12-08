@@ -51,6 +51,7 @@ uv run digest run --dry-run --limit 1   # print only; this still uses Gemini quo
 From a phone:
 
 - **Queue an older video:** add a row to the Notion database with the `URL` and `Status = Queued`.
+  The next scheduled run, or a manual run with an empty link, processes it.
 - **Process one now:** GitHub, Actions, `digest`, "Run workflow", paste the link.
 
 ## Rules
