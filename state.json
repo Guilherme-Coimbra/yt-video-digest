@@ -1,9 +1,10 @@
 {
-  "last_run_at": "2026-12-08T17:47:38.050157+00:00",
+  "last_run_at": "2026-12-08T17:51:54.542195+00:00",
+  "since": "2026-12-06T17:48:31.033617+00:00",
   "usage": {
     "2026-12-08": {
-      "seconds": 868,
-      "videos": 1
+      "seconds": 2151,
+      "videos": 2
     }
   },
   "videos": {
@@ -23,6 +24,15 @@
       "status": "published",
       "title": "All Code Is Slop (Except Mine) \u2014 Lauren Tan, SpaceXSI",
       "updated_at": "2026-12-08T16:59:14.496675+00:00"
+    },
+    "SRhXgeNluIk": {
+      "model": "gemini-3.5-flash-lite",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Software-Factories-Escape-from-Trash-Mountain-Steve-Yegge-Gas-Town-430e3e7ac73180db94d3d14f46f47792"
+      },
+      "status": "published",
+      "title": "Software Factories: Escape from Trash Mountain \u2014 Steve Yegge, Gas Town",
+      "updated_at": "2026-12-08T17:51:54.541477+00:00"
     }
   }
 }
