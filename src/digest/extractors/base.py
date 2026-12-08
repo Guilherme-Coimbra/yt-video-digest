@@ -1,0 +1,15 @@
+from typing import Protocol
+
+from digest.models import Digest, Video
+
+
+class QuotaExhausted(Exception):
+    """No model has quota left today. Stop the run."""
+
+
+class ModelUnavailable(Exception):
+    """The service is overloaded or timed out. Not the video's fault: try on a later run."""
+
+
+class Extractor(Protocol):
+    def extract(self, video: Video) -> Digest: ...
