@@ -1,10 +1,9 @@
 name: digest
 
 on:
-  # Remove the comments to turn on the daily run.
-  # schedule:
-  #   - cron: "0 6 * * *"
-  #     timezone: "Europe/Lisbon"
+  schedule:
+    - cron: "0 6 * * *"
+      timezone: "Europe/Lisbon"
   workflow_dispatch:
     inputs:
       video_url:

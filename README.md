@@ -37,7 +37,7 @@ uv run digest setup-notion
 ```
 
 For GitHub Actions, add the same four values as repository secrets.
-To start the daily run, remove the comments from `schedule` in `.github/workflows/digest.yml`.
+The daily run starts at 06:00 Europe/Lisbon. Change it in `schedule` in `.github/workflows/digest.yml`.
 
 ## Use
 
