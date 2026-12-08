@@ -1,7 +1,21 @@
 {
-  "last_run_at": "2026-12-08T16:59:14.496696+00:00",
-  "usage": {},
+  "last_run_at": "2026-12-08T17:47:38.050157+00:00",
+  "usage": {
+    "2026-12-08": {
+      "seconds": 868,
+      "videos": 1
+    }
+  },
   "videos": {
+    "MDI81OaZAD4": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/How-to-build-an-agent-that-builds-the-culture-Zach-Bruggeman-Ramp-430e3e7ac7318170bc57c72ef9ab61d3"
+      },
+      "status": "published",
+      "title": "How to build an agent that builds the culture \u2014 Zach Bruggeman, Ramp",
+      "updated_at": "2026-12-08T17:47:38.049583+00:00"
+    },
     "O_zcc6Xl12g": {
       "publishers": {
         "notion": "https://app.notion.com/p/All-Code-Is-Slop-Except-Mine-Lauren-Tan-SpaceXSI-430e3e7ac7318170a70ee9663c658018"
