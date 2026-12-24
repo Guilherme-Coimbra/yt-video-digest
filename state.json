@@ -1,10 +1,10 @@
 {
-  "last_run_at": "2026-12-24T13:04:17.401341+00:00",
+  "last_run_at": "2026-12-24T23:16:04.186550+00:00",
   "since": "2026-12-06T17:48:31.033617+00:00",
   "usage": {
-    "2026-12-08": {
-      "seconds": 2151,
-      "videos": 2
+    "2026-12-24": {
+      "seconds": 880,
+      "videos": 1
     }
   },
   "videos": {
@@ -33,6 +33,15 @@
       "status": "published",
       "title": "Software Factories: Escape from Trash Mountain \u2014 Steve Yegge, Gas Town",
       "updated_at": "2026-12-08T17:51:54.541477+00:00"
+    },
+    "c3Zw3I_aowU": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Building-a-Safe-Software-Factory-Andrew-Finch-Sonar-440e3e7ac731816cb6d0d429efdd4902"
+      },
+      "status": "published",
+      "title": "Building a Safe Software Factory \u2014 Andrew Finch, Sonar",
+      "updated_at": "2026-12-24T23:16:04.185837+00:00"
     }
   }
 }
