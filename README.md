@@ -56,7 +56,8 @@ uv sync
 uv run digest setup-notion
 ```
 
-For GitHub Actions, add the same four values as repository secrets.
+For GitHub Actions, create an environment named `production`, allow only the `main` branch, and add the same
+four values as environment secrets.
 The daily run is scheduled for 06:00 Europe/Lisbon, but GitHub can start it hours later. Change it in `schedule` in `.github/workflows/digest.yml`.
 
 ## Use
@@ -103,7 +104,8 @@ The notes are AI-generated. Check anything that matters against the video.
 
 ## Security
 
-- Never commit `.env`. Git ignores it. Keys for the cloud runs are in GitHub Actions secrets.
+- Never commit `.env`. Git ignores it. Keys for the cloud runs are secrets of the `production`
+  environment, which only `main` can use.
 - In a public repository, everyone can read the run logs and the `state` branch. They contain video titles
   and links to the Notion pages. Sharing settings in Notion decide who can open those pages.
 
