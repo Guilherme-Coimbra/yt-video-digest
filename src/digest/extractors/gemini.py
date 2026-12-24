@@ -10,7 +10,7 @@ from google import genai
 from google.genai import errors, types
 from pydantic import ValidationError
 
-from digest.extractors.base import ModelUnavailable, QuotaExhausted
+from digest.extractors.base import CreditsExhausted, ModelUnavailable, QuotaExhausted
 from digest.extractors.prompt import PROMPT
 from digest.models import Digest, Moment, Notes, Video
 
@@ -47,6 +47,11 @@ class GeminiExtractor:
             try:
                 notes = self._with_retries(model, video)
             except (errors.APIError, *NETWORK_ERRORS, ValidationError) as error:
+                if isinstance(error, errors.APIError) and error.code == 402:
+                    # All models use the same account, so the fallback cannot help.
+                    raise CreditsExhausted(
+                        "Gemini has no prepaid credits left. Add credits in AI Studio."
+                    ) from error
                 if isinstance(error, errors.APIError) and error.code == 429 and "PerDay" in str(error):
                     self._out_of_quota.add(model)
                 elif isinstance(error, errors.APIError) and error.code in (400, 401, 403):

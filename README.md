@@ -1,10 +1,30 @@
 # yt-video-digest
 
+[![ci](https://github.com/Guilherme-Coimbra/yt-video-digest/actions/workflows/ci.yml/badge.svg)](https://github.com/Guilherme-Coimbra/yt-video-digest/actions/workflows/ci.yml)
+
 Turns new talks from engineering YouTube channels into short study notes in Notion.
 It runs in GitHub Actions, so no local machine has to be on.
 
 Gemini reads the public YouTube URL directly (audio and video). The notes record what the talk says
 and shows, with timestamp links, in a style based on ASD-STE100 Simplified Technical English.
+
+## Example
+
+Part of a real note, made from [a 14-minute talk](https://www.youtube.com/watch?v=MDI81OaZAD4) by Zach Bruggeman (Ramp):
+
+> **Problem**
+> Setting up AI coding agents individually creates maintenance overhead and information silos across an
+> engineering organization.
+>
+> **Architecture and mechanisms**
+> - Inspect runs all agent sessions remotely in sandboxes created in under 5 seconds.
+> - Inspect triggers agent sessions automatically when a developer opens a pull request.
+>
+> **Key moments**
+> - [03:06](https://www.youtube.com/watch?v=MDI81OaZAD4&t=186s) Lesson 1: Kill information silos
+> - [07:02](https://www.youtube.com/watch?v=MDI81OaZAD4&t=422s) Case study: Debugging Inspect with Inspect
+
+A full note also has the thesis, trade-offs, lessons, numbers, slides to open and references.
 
 ## How it works
 
@@ -37,7 +57,7 @@ uv run digest setup-notion
 ```
 
 For GitHub Actions, add the same four values as repository secrets.
-The daily run starts at 06:00 Europe/Lisbon. Change it in `schedule` in `.github/workflows/digest.yml`.
+The daily run is scheduled for 06:00 Europe/Lisbon, but GitHub can start it hours later. Change it in `schedule` in `.github/workflows/digest.yml`.
 
 ## Use
 
@@ -60,6 +80,7 @@ From a phone:
 - At most 10 videos and 8 hours of video per day (the free-tier limit for YouTube input).
 - The first channel listing looks back 48 hours. Later runs look back at most 14 days.
 - A video that fails 3 times is not tried again automatically. Overload and quota errors do not count.
+- If the Gemini account has no prepaid credits, the run stops and GitHub shows it as failed.
 - A video that already has a Notion page is not processed again. To regenerate it, delete the page
   and run with `--video-url`.
 - Cloud runs keep state on the `state` branch.
@@ -80,9 +101,19 @@ The notes are AI-generated. Check anything that matters against the video.
 - The language rules are instructions to the model. The code only warns about long sentences,
   contractions, semicolons and some `-ing` starts. It is not an ASD-STE100 compliance check.
 
+## Security
+
+- Never commit `.env`. Git ignores it. Keys for the cloud runs are in GitHub Actions secrets.
+- In a public repository, everyone can read the run logs and the `state` branch. They contain video titles
+  and links to the Notion pages. Sharing settings in Notion decide who can open those pages.
+
 ## Develop
 
 ```bash
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
+
+## License
+
+[MIT](LICENSE)

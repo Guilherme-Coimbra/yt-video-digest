@@ -74,5 +74,5 @@ def main(argv: list[str] | None = None) -> None:
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as handle:
             handle.write(summary)
-    if report.failed:
+    if report.failed or report.blocked:
         raise SystemExit(1)
