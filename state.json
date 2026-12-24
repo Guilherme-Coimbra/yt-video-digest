@@ -1,10 +1,10 @@
 {
-  "last_run_at": "2026-12-24T23:16:04.186550+00:00",
+  "last_run_at": "2026-12-24T23:52:32.266615+00:00",
   "since": "2026-12-06T17:48:31.033617+00:00",
   "usage": {
     "2026-12-24": {
-      "seconds": 880,
-      "videos": 1
+      "seconds": 1998,
+      "videos": 2
     }
   },
   "videos": {
@@ -42,6 +42,15 @@
       "status": "published",
       "title": "Building a Safe Software Factory \u2014 Andrew Finch, Sonar",
       "updated_at": "2026-12-24T23:16:04.185837+00:00"
+    },
+    "dhlpFrzDyoU": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Ship-More-as-a-Team-of-One-with-Kiro-Crew-Doug-Clauson-Kiro-440e3e7ac731814eb83dc8e25d23a525"
+      },
+      "status": "published",
+      "title": "Ship More as a Team of One with Kiro Crew \u2014 Doug Clauson, Kiro",
+      "updated_at": "2026-12-24T23:52:32.266014+00:00"
     }
   }
 }
