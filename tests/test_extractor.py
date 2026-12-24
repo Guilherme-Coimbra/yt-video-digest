@@ -3,7 +3,7 @@ import pytest
 from conftest import make_notes, make_video
 from google.genai import errors
 
-from digest.extractors.base import ModelUnavailable, QuotaExhausted
+from digest.extractors.base import CreditsExhausted, ModelUnavailable, QuotaExhausted
 from digest.extractors.gemini import GeminiExtractor, valid_moments
 from digest.models import Moment
 
@@ -44,6 +44,13 @@ def test_all_overloaded_is_not_a_video_failure():
     extractor = FakeExtractor({"main": api_error(503), "backup": api_error(503)})
     with pytest.raises(ModelUnavailable):
         extractor.extract(make_video())
+
+
+def test_no_credits_stops_without_retry_or_backup():
+    extractor = FakeExtractor({"main": api_error(402), "backup": make_notes()})
+    with pytest.raises(CreditsExhausted):
+        extractor.extract(make_video())
+    assert extractor.calls == ["main"]
 
 
 def test_bad_key_is_not_retried():

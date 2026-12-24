@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 from conftest import make_notes, make_video
 
-from digest.extractors.base import ModelUnavailable, QuotaExhausted
+from digest.extractors.base import CreditsExhausted, ModelUnavailable, QuotaExhausted
 from digest.models import Digest
 from digest.pipeline import Pipeline, select
 from digest.state import State
@@ -70,6 +70,15 @@ def test_quota_stops_the_run(tmp_path):
     extractor = Extractor({"a": QuotaExhausted("done")})
     pipeline, state = build(tmp_path, extractor, Publisher())
     assert len(pipeline.run(work("a", "b")).deferred) == 2
+    assert extractor.calls == ["a"] and state.data["videos"] == {}
+
+
+def test_no_credits_stops_the_run_and_is_reported(tmp_path):
+    extractor = Extractor({"a": CreditsExhausted("no credits")})
+    pipeline, state = build(tmp_path, extractor, Publisher())
+    report = pipeline.run(work("a", "b"))
+    assert report.blocked == "no credits" and "Blocked: no credits" in report.summary()
+    assert len(report.deferred) == 2
     assert extractor.calls == ["a"] and state.data["videos"] == {}
 
 

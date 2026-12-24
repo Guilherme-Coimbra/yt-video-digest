@@ -4,7 +4,7 @@ import logging
 from dataclasses import dataclass, field
 
 from digest import ste
-from digest.extractors.base import Extractor, ModelUnavailable, QuotaExhausted
+from digest.extractors.base import CreditsExhausted, Extractor, ModelUnavailable, QuotaExhausted
 from digest.models import Video
 from digest.publishers.base import Publisher
 from digest.render import to_markdown
@@ -23,9 +23,10 @@ class Report:
     failed: list[str] = field(default_factory=list)
     deferred: list[str] = field(default_factory=list)
     already_done: list[str] = field(default_factory=list)
+    blocked: str | None = None  # a problem that the owner must fix
 
     def summary(self) -> str:
-        parts = []
+        parts = [f"### Blocked: {self.blocked}"] if self.blocked else []
         for name in ("published", "already_done", "failed", "deferred"):
             items = getattr(self, name)
             title = "Printed (dry run)" if self.dry_run and name == "published" else name.replace("_", " ")
@@ -87,6 +88,11 @@ class Pipeline:
             except QuotaExhausted as error:
                 log.warning("%s", error)
                 report.deferred.append(label)
+                stopped = True
+            except CreditsExhausted as error:
+                log.error("%s", error)
+                report.deferred.append(label)
+                report.blocked = str(error)
                 stopped = True
             except ModelUnavailable as error:
                 log.warning("Model unavailable for %s: %s", video.id, error)

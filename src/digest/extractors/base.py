@@ -7,6 +7,10 @@ class QuotaExhausted(Exception):
     """No model has quota left today. Stop the run."""
 
 
+class CreditsExhausted(Exception):
+    """The account has no prepaid credits. Stop the run and report it: the owner must act."""
+
+
 class ModelUnavailable(Exception):
     """The service is overloaded or timed out. Not the video's fault: try on a later run."""
 

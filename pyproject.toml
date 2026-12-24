@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Daily notes from engineering talks: YouTube to Gemini to Notion"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["google-genai", "httpx", "httpx2", "pydantic>=2"]
 
 [project.scripts]
