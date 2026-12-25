@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> None:
                 logging.exception("Cannot list channel %s", channel.name)
 
     pipeline = Pipeline(
-        extractor=GeminiExtractor(create_client(settings.gemini_api_key), settings.models),
+        extractor=GeminiExtractor(create_client(settings.gemini_api_key), settings.model),
         publishers=[NotionPublisher(database)],
         state=state,
         daily_limit=settings.daily_limit,

@@ -45,7 +45,7 @@ sources ──> pipeline ──> extractor ──> publishers
 | Path | Responsibility |
 |---|---|
 | `src/digest/sources/` | Find videos. `Source` protocol. |
-| `src/digest/extractors/` | Make notes from a video. Gemini calls, retries, model fallback, prompt. |
+| `src/digest/extractors/` | Make notes from a video. Gemini calls, retries, prompt. |
 | `src/digest/publishers/` | Write notes to a destination. `Publisher` protocol. |
 | `src/digest/pipeline.py` | Select, limit, process, record. |
 | `src/digest/state.py` | One JSON file. |
@@ -87,8 +87,8 @@ From a phone:
 - At most 10 videos and 8 hours of video per day (the free-tier limit for YouTube input).
 - The first channel listing looks back 48 hours. Later runs look back at most 14 days.
 - A video that fails 3 times is not tried again automatically. Overload and quota errors do not count.
-- If the main model is overloaded, the video waits for the next run. The backup model makes thinner notes. It is
-  used only if the main model has no daily quota left, times out or gives no valid answer.
+- If the model is overloaded, times out or has no daily quota left, the video waits for the next run. There is no
+  backup model, because the one we tried made much thinner notes. Each retry also uses daily quota.
 - If the Gemini account has no prepaid credits, the run stops and GitHub shows it as failed.
 - A video that already has a Notion page is not processed again. To regenerate it, delete the page
   and run with `--video-url`.
@@ -98,7 +98,7 @@ From a phone:
 
 - **Another channel:** add a `[[channels]]` block to `channels.toml`.
 - **Another source or destination:** implement `Source` or `Publisher` and add it in `cli.py`.
-- **Another model:** set `GEMINI_MODEL` or `GEMINI_FALLBACK_MODEL` (repository variables in Actions).
+- **Another model:** set `GEMINI_MODEL` (a repository variable in Actions).
 
 ## Limits of the notes
 

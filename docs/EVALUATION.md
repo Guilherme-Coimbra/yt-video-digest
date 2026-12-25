@@ -90,4 +90,8 @@ Compared four notes with their transcripts. This was a check of selected claims,
 | `G5HSZdJKzCQ` | 3.5 Flash-Lite | Too thin for a 46-minute talk. Used because 3.6 Flash was overloaded. |
 
 Changes: the comments of the site are removed from the slides, the prompt asks for numbers in full, and an
-overloaded main model no longer leads to a backup note. Not tested yet with a real run.
+overloaded main model no longer leads to a backup note.
+
+Later the same day, the daily quota of 3.6 Flash ran out and 3.5 Flash-Lite made a new note for `bQp756z71R0`.
+The number 66,000 was correct, but the note was thinner and had a doubtful number: 43,000 scout runs, when a slide
+says about 439,000. Owner's decision: no backup model.
