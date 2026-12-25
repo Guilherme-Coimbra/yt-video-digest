@@ -1,13 +1,22 @@
 {
-  "last_run_at": "2026-12-24T23:52:32.266615+00:00",
+  "last_run_at": "2026-12-25T01:01:25.271848+00:00",
   "since": "2026-12-06T17:48:31.033617+00:00",
   "usage": {
     "2026-12-24": {
-      "seconds": 1998,
-      "videos": 2
+      "seconds": 5150,
+      "videos": 3
     }
   },
   "videos": {
+    "-ZQHi-OiED0": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Forget-AGI-You-re-Surrounded-by-Low-Hanging-Fruit-Lucas-Meijer-441e3e7ac73181dc8115e6f003e1a092"
+      },
+      "status": "published",
+      "title": "Forget AGI. You're Surrounded by Low-Hanging Fruit \u2014 Lucas Meijer",
+      "updated_at": "2026-12-25T01:01:25.271315+00:00"
+    },
     "MDI81OaZAD4": {
       "model": "gemini-3.6-flash",
       "publishers": {
