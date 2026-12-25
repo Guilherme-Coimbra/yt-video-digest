@@ -76,4 +76,18 @@ Compared the slide text on ai.engineer with the owner's screenshots. No notes we
   cold 153 to 165 ms (8% worse); window resize 3.0 to 6.9 ms (130% worse); idle memory +12%, idle CPU +100%.
 - Not found in the slide text: the releases figures (7, 19, 15).
 
-Not tested yet: notes made from this source. The rule against chart values stays.
+The rule against chart values stays.
+
+## 2026-12-25, notes from ai.engineer transcripts
+
+Compared four notes with their transcripts. This was a check of selected claims, not of every line.
+
+| Talk | Model | Result |
+|---|---|---|
+| `-ZQHi-OiED0` | 3.6 Flash | Good. "10 containers" came from a caption by the site. One cost was not in the talk. One "but" part was lost. |
+| `bQp756z71R0` | 3.6 Flash | Good. "66 pull requests" is wrong: the speaker says sixty-six thousand. |
+| `UexsaUJzmjg` | 3.6 Flash | Good. All checked numbers are in the talk. |
+| `G5HSZdJKzCQ` | 3.5 Flash-Lite | Too thin for a 46-minute talk. Used because 3.6 Flash was overloaded. |
+
+Changes: the comments of the site are removed from the slides, the prompt asks for numbers in full, and an
+overloaded main model no longer leads to a backup note. Not tested yet with a real run.

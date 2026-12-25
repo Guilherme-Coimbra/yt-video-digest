@@ -1,10 +1,14 @@
 """Slides and transcript of a talk from ai.engineer, which publishes them for AI Engineer talks."""
 
 import logging
+import re
 
 import httpx
 
 log = logging.getLogger(__name__)
+# The site adds its own title, caption and image description to each slide. They are not the speaker's words.
+SITE_TITLE = re.compile(r"^### .*\n+(?:(?!\[\d|###).+\n+)?", re.MULTILINE)
+IMAGE_DESCRIPTION = re.compile(r"(?<=\)) \[.*\]\(https://assets\.ai\.engineer/\S+\)")
 
 
 def fetch_transcript(video_id: str, get=httpx.get) -> str | None:
@@ -24,4 +28,7 @@ def fetch_transcript(video_id: str, get=httpx.get) -> str | None:
         return None
     # The text before the slides is an article by the site, not the words of the speaker.
     slides = page.find("\n## Slides\n")
-    return page[slides if slides != -1 else transcript :].strip()
+    if slides == -1:
+        return page[transcript:].strip()
+    slide_text = SITE_TITLE.sub("### Slide\n\n", page[slides:transcript])
+    return (IMAGE_DESCRIPTION.sub("", slide_text) + page[transcript:]).strip()
