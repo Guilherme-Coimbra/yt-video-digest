@@ -1,10 +1,10 @@
 {
-  "last_run_at": "2026-12-25T01:01:25.271848+00:00",
+  "last_run_at": "2026-12-25T13:10:01.588448+00:00",
   "since": "2026-12-06T17:48:31.033617+00:00",
   "usage": {
-    "2026-12-24": {
-      "seconds": 5150,
-      "videos": 3
+    "2026-12-25": {
+      "seconds": 19285,
+      "videos": 9
     }
   },
   "videos": {
@@ -16,6 +16,42 @@
       "status": "published",
       "title": "Forget AGI. You're Surrounded by Low-Hanging Fruit \u2014 Lucas Meijer",
       "updated_at": "2026-12-25T01:01:25.271315+00:00"
+    },
+    "5jxA7FRxFso": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Build-Your-First-Kiro-Crew-App-Arundeep-Nagaraj-Dan-Kiuna-AWS-441e3e7ac73181a6a9b9d3d28d93ecc5"
+      },
+      "status": "published",
+      "title": "Build Your First Kiro Crew App \u2014 Arundeep Nagaraj & Dan Kiuna, AWS",
+      "updated_at": "2026-12-25T13:09:32.926657+00:00"
+    },
+    "8DEN90VhnRo": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Warning-This-Pull-Request-Contains-Graphic-Content-Stephen-Chin-Cassandra-Chin-441e3e7ac73181cf86cad4a18d7ef3a2"
+      },
+      "status": "published",
+      "title": "Warning: This Pull Request Contains Graphic Content \u2014 Stephen Chin & Cassandra Chin",
+      "updated_at": "2026-12-25T13:06:51.931067+00:00"
+    },
+    "8qaJcrhTraA": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Keep-the-Harness-Own-Your-Inference-Francisco-Javier-Arceo-Baseten-441e3e7ac73181c9943deb0c8604acae"
+      },
+      "status": "published",
+      "title": "Keep the Harness, Own Your Inference \u2014 Francisco Javier Arceo, Baseten",
+      "updated_at": "2026-12-25T12:58:36.164639+00:00"
+    },
+    "G5HSZdJKzCQ": {
+      "model": "gemini-3.5-flash-lite",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Do-it-All-with-Devin-Charlie-Meyer-Giovanni-D-Antonio-Cognition-441e3e7ac73181789b7af24624857afd"
+      },
+      "status": "published",
+      "title": "Do it All with Devin \u2014 Charlie Meyer & Giovanni D'Antonio, Cognition",
+      "updated_at": "2026-12-25T13:00:57.809903+00:00"
     },
     "MDI81OaZAD4": {
       "model": "gemini-3.6-flash",
@@ -34,6 +70,15 @@
       "title": "All Code Is Slop (Except Mine) \u2014 Lauren Tan, SpaceXSI",
       "updated_at": "2026-12-08T16:59:14.496675+00:00"
     },
+    "PEkRWqhBbl4": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Earning-Autonomy-From-Missions-to-Workstreams-Luke-Alvoeiro-Factory-441e3e7ac731812fb88ef18c8430ab1b"
+      },
+      "status": "published",
+      "title": "Earning Autonomy: From Missions to Workstreams \u2014 Luke Alvoeiro, Factory",
+      "updated_at": "2026-12-25T12:56:41.769420+00:00"
+    },
     "SRhXgeNluIk": {
       "model": "gemini-3.5-flash-lite",
       "publishers": {
@@ -42,6 +87,24 @@
       "status": "published",
       "title": "Software Factories: Escape from Trash Mountain \u2014 Steve Yegge, Gas Town",
       "updated_at": "2026-12-08T17:51:54.541477+00:00"
+    },
+    "UexsaUJzmjg": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/What-It-Takes-to-Run-a-Company-on-Agent-Swarms-Karan-Vaidya-Composio-441e3e7ac73181528befda9db2176652"
+      },
+      "status": "published",
+      "title": "What It Takes to Run a Company on Agent Swarms \u2014 Karan Vaidya, Composio",
+      "updated_at": "2026-12-25T12:57:19.198944+00:00"
+    },
+    "bQp756z71R0": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Our-Agents-Shipped-6-000-PRs-Now-They-Build-Features-Alex-Lebedev-PostHog-441e3e7ac73181029505f387385646aa"
+      },
+      "status": "published",
+      "title": "Our Agents Shipped 6,000 PRs. Now They Build Features \u2014 Alex Lebedev, PostHog",
+      "updated_at": "2026-12-25T13:08:18.079803+00:00"
     },
     "c3Zw3I_aowU": {
       "model": "gemini-3.6-flash",
@@ -52,6 +115,15 @@
       "title": "Building a Safe Software Factory \u2014 Andrew Finch, Sonar",
       "updated_at": "2026-12-24T23:16:04.185837+00:00"
     },
+    "d9EXwn1Eshs": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Hands-on-Gitar-An-AI-Code-Verification-Agent-for-Your-CI-Taylor-Luttrell-Williams-Sonar-441e3e7ac73181b8adb6daf5c65d813a"
+      },
+      "status": "published",
+      "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI \u2014 Taylor Luttrell-Williams, Sonar",
+      "updated_at": "2026-12-25T13:10:01.587518+00:00"
+    },
     "dhlpFrzDyoU": {
       "model": "gemini-3.6-flash",
       "publishers": {
@@ -60,6 +132,15 @@
       "status": "published",
       "title": "Ship More as a Team of One with Kiro Crew \u2014 Doug Clauson, Kiro",
       "updated_at": "2026-12-24T23:52:32.266014+00:00"
+    },
+    "jff02Et8VvA": {
+      "model": "gemini-3.6-flash",
+      "publishers": {
+        "notion": "https://app.notion.com/p/Multiplayer-Software-Factories-Patrick-Debois-Tessl-441e3e7ac73181d48d86eb521b6cfcef"
+      },
+      "status": "published",
+      "title": "Multiplayer Software Factories \u2014 Patrick Debois, Tessl",
+      "updated_at": "2026-12-25T13:06:02.190110+00:00"
     }
   }
 }
