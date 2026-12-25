@@ -2,7 +2,7 @@
 
 from digest.models import Digest, Moment
 
-DISCLAIMER = "AI-generated from the video. Check figures against the slides."
+DISCLAIMER = "AI-generated from the talk. Check figures against the slides."
 
 
 def sections(digest: Digest) -> list[tuple[str, str, list]]:
