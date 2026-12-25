@@ -26,10 +26,17 @@ class FakeExtractor(GeminiExtractor):
         return outcome
 
 
-def test_overload_is_retried_then_uses_backup():
+def test_overload_is_retried_then_waits_for_a_later_run():
     extractor = FakeExtractor({"main": api_error(503), "backup": make_notes()})
+    with pytest.raises(ModelUnavailable):
+        extractor.extract(make_video())
+    assert extractor.calls == ["main"] * 3
+
+
+def test_daily_quota_uses_backup():
+    quota = api_error(429, "GenerateRequestsPerDayPerProjectPerModel")
+    extractor = FakeExtractor({"main": quota, "backup": make_notes()})
     assert extractor.extract(make_video()).model == "backup"
-    assert extractor.calls == ["main"] * 3 + ["backup"]
 
 
 def test_daily_quota_skips_model_without_retry():
@@ -38,12 +45,6 @@ def test_daily_quota_skips_model_without_retry():
     with pytest.raises(QuotaExhausted):
         extractor.extract(make_video())
     assert extractor.calls == ["main", "backup"]
-
-
-def test_all_overloaded_is_not_a_video_failure():
-    extractor = FakeExtractor({"main": api_error(503), "backup": api_error(503)})
-    with pytest.raises(ModelUnavailable):
-        extractor.extract(make_video())
 
 
 def test_no_credits_stops_without_retry_or_backup():

@@ -19,6 +19,23 @@ def test_keeps_slides_and_transcript_without_the_article():
     assert text.startswith("## Slides") and text.endswith("Hello.")
 
 
+def test_removes_the_comments_of_the_site_from_the_slides():
+    image = "(https://assets.ai.engineer/a/b.webp)"
+    slides = (
+        "### Ten machines share one Mac\n\nTen machines, says the site.\n\n"
+        f"[26:24](https://youtu.be/x?t=1) [Ten [illegible] machines.]{image}\n\nLinux\nMac mini\n\n"
+        f"### No caption\n\n[35:38](https://youtu.be/x?t=2) [A matrix (large).]{image}\n\nCompared\n\n"
+        f"[36:00](https://youtu.be/x?t=3) [Second image.]{image}\n\nMore text\n\n"
+    )
+    page = f"# Talk\n\n## Slides\n\n{slides}## Full transcript\n\n[0:13](url) ### Hello."
+    assert fetch_transcript("abc", get=responds(200, page)) == (
+        "## Slides\n\n### Slide\n\n[26:24](https://youtu.be/x?t=1)\n\nLinux\nMac mini\n\n"
+        "### Slide\n\n[35:38](https://youtu.be/x?t=2)\n\nCompared\n\n"
+        "[36:00](https://youtu.be/x?t=3)\n\nMore text\n\n"
+        "## Full transcript\n\n[0:13](url) ### Hello."
+    )
+
+
 def test_transcript_without_slides():
     text = fetch_transcript("abc", get=responds(200, PAGE.replace("## Slides", "## Other")))
     assert text.startswith("## Full transcript")

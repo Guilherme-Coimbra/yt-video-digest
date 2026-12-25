@@ -18,6 +18,7 @@ from digest.models import Digest, Moment, Notes, Video
 log = logging.getLogger(__name__)
 # The SDK can use either HTTP library, so catch the network errors of both.
 NETWORK_ERRORS = (httpx.TransportError, httpx2.TransportError)
+OVERLOADED = (429, 500, 502, 503, 504)
 RETRY_WAITS = (30, 90)  # seconds between attempts on one model
 TIMESTAMP = re.compile(r"(\d+:)?\d{1,3}:\d{2}")
 
@@ -57,6 +58,9 @@ class GeminiExtractor:
                     self._out_of_quota.add(model)
                 elif isinstance(error, errors.APIError) and error.code in (400, 401, 403):
                     raise
+                elif isinstance(error, errors.APIError) and error.code in OVERLOADED:
+                    # The backup makes much thinner notes, so a later run is better.
+                    raise ModelUnavailable(str(error)[:200]) from error
                 else:
                     failure = error
                 log.warning("%s failed on %s: %s", model, video.id, str(error)[:200])
@@ -75,7 +79,7 @@ class GeminiExtractor:
             try:
                 return self._generate(model, video)
             except errors.APIError as error:
-                if error.code not in (429, 500, 502, 503, 504) or "PerDay" in str(error):
+                if error.code not in OVERLOADED or "PerDay" in str(error):
                     raise
             except (*NETWORK_ERRORS, ValidationError):
                 pass  # timeouts and empty or cut-off responses are often temporary
