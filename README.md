@@ -8,6 +8,11 @@ It runs in GitHub Actions, so no local machine has to be on.
 Gemini reads the public YouTube URL directly (audio and video). The notes record what the talk says
 and shows, with timestamp links, in a style based on ASD-STE100 Simplified Technical English.
 
+## Why I built this
+
+The [AI Engineer](https://www.youtube.com/@aiDotEngineer) channel has very good videos about engineering, but I
+don't have time to watch them all. So I built a program that summarizes them for me.
+
 ## Example
 
 Part of a real note, made from [a 14-minute talk](https://www.youtube.com/watch?v=MDI81OaZAD4) by Zach Bruggeman (Ramp):
