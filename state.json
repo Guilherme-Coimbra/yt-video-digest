@@ -1,10 +1,10 @@
 {
-  "last_run_at": "2026-12-25T16:22:40.127364+00:00",
+  "last_run_at": "2026-12-25T16:33:02.197820+00:00",
   "since": "2026-12-06T17:48:31.033617+00:00",
   "usage": {
     "2026-12-25": {
-      "seconds": 19285,
-      "videos": 9
+      "seconds": 22791,
+      "videos": 10
     }
   },
   "videos": {
@@ -98,13 +98,13 @@
       "updated_at": "2026-12-25T12:57:19.198944+00:00"
     },
     "bQp756z71R0": {
-      "model": "gemini-3.6-flash",
+      "model": "gemini-3.5-flash-lite",
       "publishers": {
-        "notion": "https://app.notion.com/p/Our-Agents-Shipped-6-000-PRs-Now-They-Build-Features-Alex-Lebedev-PostHog-441e3e7ac73181029505f387385646aa"
+        "notion": "https://app.notion.com/p/Our-Agents-Shipped-6-000-PRs-Now-They-Build-Features-Alex-Lebedev-PostHog-441e3e7ac7318164b730cb5e2d48994b"
       },
       "status": "published",
       "title": "Our Agents Shipped 6,000 PRs. Now They Build Features \u2014 Alex Lebedev, PostHog",
-      "updated_at": "2026-12-25T13:08:18.079803+00:00"
+      "updated_at": "2026-12-25T16:33:02.196922+00:00"
     },
     "c3Zw3I_aowU": {
       "model": "gemini-3.6-flash",
