@@ -18,7 +18,7 @@ class Settings:
     youtube_api_key: str
     notion_token: str
     notion_parent_page_id: str
-    models: tuple[str, ...]  # in order of preference
+    model: str
     daily_limit: int
     daily_max_seconds: int
     state_path: Path
@@ -47,16 +47,12 @@ def load_settings() -> Settings:
         # GitHub Actions passes unset variables as empty strings.
         return os.environ.get(name) or default
 
-    models = (
-        optional("GEMINI_MODEL", "gemini-3.6-flash"),
-        optional("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite"),
-    )
     return Settings(
         gemini_api_key=required("GEMINI_API_KEY"),
         youtube_api_key=required("YOUTUBE_API_KEY"),
         notion_token=required("NOTION_TOKEN"),
         notion_parent_page_id=required("NOTION_PARENT_PAGE_ID"),
-        models=tuple(dict.fromkeys(models)),
+        model=optional("GEMINI_MODEL", "gemini-3.6-flash"),
         daily_limit=int(optional("DAILY_LIMIT", "10")),
         daily_max_seconds=8 * 3600,  # free-tier cap on YouTube input per day
         state_path=Path(optional("STATE_PATH", "state.json")),

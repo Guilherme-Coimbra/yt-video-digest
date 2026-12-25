@@ -64,7 +64,7 @@ def test_gemini_gets_the_transcript_or_else_the_video(monkeypatch, transcript):
     client = SimpleNamespace(models=SimpleNamespace(generate_content_stream=generate_content_stream))
     monkeypatch.setattr(gemini, "fetch_transcript", lambda video_id: transcript)
     video = make_video()
-    gemini.GeminiExtractor(client, ("main",)).extract(video)
+    gemini.GeminiExtractor(client, "main").extract(video)
     talk, prompt = sent["contents"].parts
     assert talk.text == transcript
     assert (talk.file_data.file_uri if talk.file_data else None) == (None if transcript else video.url)

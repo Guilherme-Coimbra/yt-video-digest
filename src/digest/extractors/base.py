@@ -4,7 +4,7 @@ from digest.models import Digest, Video
 
 
 class QuotaExhausted(Exception):
-    """No model has quota left today. Stop the run."""
+    """The model has no quota left today. Stop the run."""
 
 
 class CreditsExhausted(Exception):
