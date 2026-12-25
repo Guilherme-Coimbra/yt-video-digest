@@ -1,4 +1,4 @@
-"""Extract notes with Gemini, which reads the public YouTube URL directly."""
+"""Extract notes with Gemini, from the ai.engineer transcript or else from the public YouTube URL."""
 
 import logging
 import re
@@ -11,7 +11,8 @@ from google.genai import errors, types
 from pydantic import ValidationError
 
 from digest.extractors.base import CreditsExhausted, ModelUnavailable, QuotaExhausted
-from digest.extractors.prompt import PROMPT
+from digest.extractors.prompt import PROMPT, TRANSCRIPT_SOURCE, VIDEO_SOURCE
+from digest.extractors.transcript import fetch_transcript
 from digest.models import Digest, Moment, Notes, Video
 
 log = logging.getLogger(__name__)
@@ -82,14 +83,17 @@ class GeminiExtractor:
         return self._generate(model, video)
 
     def _generate(self, model: str, video: Video) -> Notes:
+        transcript = fetch_transcript(video.id)
+        log.info("Source for %s: %s", video.id, "transcript" if transcript else "video")
+        if transcript:
+            source, talk = TRANSCRIPT_SOURCE, types.Part(text=transcript)
+        else:
+            source, talk = VIDEO_SOURCE, types.Part(file_data=types.FileData(file_uri=video.url))
         stream = self._client.models.generate_content_stream(
             model=model,
             contents=types.Content(
                 role="user",
-                parts=[
-                    types.Part(file_data=types.FileData(file_uri=video.url)),
-                    types.Part(text=PROMPT.format(title=video.title)),
-                ],
+                parts=[talk, types.Part(text=PROMPT.format(source=source, title=video.title))],
             ),
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",

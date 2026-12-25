@@ -5,8 +5,9 @@
 Turns new talks from engineering YouTube channels into short study notes in Notion.
 It runs in GitHub Actions, so no local machine has to be on.
 
-Gemini reads the public YouTube URL directly (audio and video). The notes record what the talk says
-and shows, with timestamp links, in a style based on ASD-STE100 Simplified Technical English.
+For AI Engineer talks, Gemini reads the slide text and transcript that [ai.engineer](https://ai.engineer/data)
+publishes. For other videos, it reads the public YouTube URL directly (audio and video). The notes record what
+the talk says and shows, with timestamp links, in a style based on ASD-STE100 Simplified Technical English.
 
 ## Why I built this
 
@@ -101,7 +102,8 @@ From a phone:
 
 The notes are AI-generated. Check anything that matters against the video.
 
-- The model cannot read small text in charts and tables reliably. The prompt tells it to list those
+- The ai.engineer transcripts are automatic and can contain errors. If a talk is not there yet, the video is used.
+- From a video, the model cannot read small text in charts and tables reliably. The prompt tells it to list those
   slides with timestamps instead. See [docs/EVALUATION.md](docs/EVALUATION.md).
 - Output differs between runs, and a run can leave out details.
 - The language rules are instructions to the model. The code only warns about long sentences,
@@ -113,6 +115,7 @@ The notes are AI-generated. Check anything that matters against the video.
   environment, which only `main` can use.
 - In a public repository, everyone can read the run logs and the `state` branch. They contain video titles
   and links to the Notion pages. Sharing settings in Notion decide who can open those pages.
+- Never commit transcripts. The talks belong to their speakers and organizers.
 
 ## Develop
 

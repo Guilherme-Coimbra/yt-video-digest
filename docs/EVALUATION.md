@@ -67,3 +67,13 @@ Three real extractions with `gemini-3.6-flash` through the final code, with STE 
   parts or the outer-loop triggers, although the prompt asks for every item.
 - The last run had two sentences that start with an `-ing` word. The automatic check reported both.
 - One run quoted two chart values (65,824 and 1,227) despite the rule. Both were correct.
+
+## 2026-12-25, ai.engineer as the source, same video
+
+Compared the slide text on ai.engineer with the owner's screenshots. No notes were made in this check.
+
+- Correct: 3,127 PRs in October, 10,732 total, March to October; contributors 1 / 22 / 77 / 78 / 49; long chat,
+  cold 153 to 165 ms (8% worse); window resize 3.0 to 6.9 ms (130% worse); idle memory +12%, idle CPU +100%.
+- Not found in the slide text: the releases figures (7, 19, 15).
+
+Not tested yet: notes made from this source. The rule against chart values stays.
