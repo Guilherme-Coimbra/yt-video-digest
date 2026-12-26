@@ -1,10 +1,10 @@
 {
-  "last_run_at": "2026-12-26T12:16:10.857350+00:00",
+  "last_run_at": "2026-12-26T16:42:27.202901+00:00",
   "since": "2026-12-06T17:48:31.033617+00:00",
   "usage": {
-    "2026-12-25": {
-      "seconds": 22791,
-      "videos": 10
+    "2026-12-26": {
+      "seconds": 2745,
+      "videos": 1
     }
   },
   "videos": {
@@ -45,13 +45,13 @@
       "updated_at": "2026-12-25T12:58:36.164639+00:00"
     },
     "G5HSZdJKzCQ": {
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.6-flash",
       "publishers": {
-        "notion": "https://app.notion.com/p/Do-it-All-with-Devin-Charlie-Meyer-Giovanni-D-Antonio-Cognition-441e3e7ac73181789b7af24624857afd"
+        "notion": "https://app.notion.com/p/Do-it-All-with-Devin-Charlie-Meyer-Giovanni-D-Antonio-Cognition-442e3e7ac73181769fd2d4db90a12fc7"
       },
       "status": "published",
       "title": "Do it All with Devin \u2014 Charlie Meyer & Giovanni D'Antonio, Cognition",
-      "updated_at": "2026-12-25T13:00:57.809903+00:00"
+      "updated_at": "2026-12-26T16:42:27.202412+00:00"
     },
     "MDI81OaZAD4": {
       "model": "gemini-3.6-flash",
